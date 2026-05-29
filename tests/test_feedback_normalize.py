@@ -1,6 +1,7 @@
 from app.feedback_normalize import (
     FINAL_SCRIPT_KEYS,
     final_script_has_content,
+    final_script_retry_instruction,
     normalize_final_script,
 )
 
@@ -48,6 +49,12 @@ def test_empty_string_returns_empty_structure():
     assert script["opening"] == ""
     assert script["key_points"] == []
     assert not final_script_has_content(script)
+
+
+def test_final_script_retry_instruction_reminds_output_language():
+    instruction = final_script_retry_instruction("ca")
+    assert "Output language: Catalan" in instruction
+    assert "Do NOT translate" in instruction
 
 
 def test_feedback_payload_normalizes_string_via_router_helpers():

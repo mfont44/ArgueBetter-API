@@ -267,6 +267,7 @@ def _setup_from_request(body: NewConversationRequest) -> ConversationSetup:
         other_person_profile=body.other_person_profile,
         personality_tags=body.personality_tags,
         difficulty=body.difficulty,
+        language=body.language,
     )
 
 
@@ -285,6 +286,7 @@ def _setup_from_row(row: dict) -> ConversationSetup:
         other_person_profile=row["other_person_profile"],
         personality_tags=tags,
         difficulty=int(row.get("difficulty") or 3),
+        language=row.get("language") or "en",
     )
 
 
@@ -341,6 +343,7 @@ def _conversation_insert(
         "other_person_profile": setup.other_person_profile,
         "personality_tags": setup.personality_tags,
         "difficulty": setup.difficulty,
+        "language": setup.language,
         "character_sheet": character_sheet,
         "conversation_summary": conversation_summary,
         "status": "active",
@@ -836,7 +839,7 @@ async def finish_conversation(
             feedback_data = chat_completion_json(
                 [
                     *feedback_messages,
-                    {"role": "system", "content": final_script_retry_instruction()},
+                    {"role": "system", "content": final_script_retry_instruction(setup.language)},
                 ],
                 temperature=0.35,
             )

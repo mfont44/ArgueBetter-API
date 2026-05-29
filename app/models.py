@@ -4,6 +4,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.language import OutputLanguage
+
 
 EndReason = Literal[
     "natural_closure", "max_exchanges", "stalemate", "goal_reached"
@@ -48,6 +50,7 @@ class NewConversationRequest(BaseModel):
     other_person_profile: str
     personality_tags: list[str] = Field(default_factory=list)
     difficulty: int = Field(default=3, ge=1, le=5)
+    language: OutputLanguage = "en"
 
 
 @dataclass(frozen=True)
@@ -62,6 +65,7 @@ class ConversationSetup:
     other_person_profile: str
     personality_tags: list[str]
     difficulty: int = 3
+    language: str = "en"
 
 
 class BriefingResponse(BaseModel):

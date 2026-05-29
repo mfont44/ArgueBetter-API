@@ -5,6 +5,7 @@ from app.character_sheet_normalize import (
     fact_leaks_user_agenda,
     redact_amounts_from_setup,
 )
+from app.language import output_language_instruction
 from app.models import ConversationSetup
 from app.simulation_constants import DIFFICULTY_BEHAVIOR
 
@@ -45,6 +46,7 @@ def create_artifacts_system_prompt(setup: ConversationSetup) -> str:
     return f"""Prepare a difficult-conversation practice session.
 Category: {cat}
 User's desired tone (practice style only): {setup.desired_tone}
+{output_language_instruction(setup.language)}
 
 Return a single JSON object with exactly two keys: "briefing" and "character_sheet".
 
@@ -53,7 +55,7 @@ Return a single JSON object with exactly two keys: "briefing" and "character_she
 - objective: what the user should aim to achieve
 - risks: 2-3 communication risks (must not contradict character_sheet)
 - key_points: 3 short bullets the user should not forget
-- suggested_opener: one natural opening line the user could say, written in the SAME language as the user's "Situation and goal" text (Catalan, Castellano, English, etc.). Do not translate.
+- suggested_opener: one natural opening line the user could say
 
 "character_sheet" keys:
 - display_name: short label for the other person (from role)
@@ -434,8 +436,7 @@ Rules:
 - final_script is what the USER would say or write TO the Other person ({other_role}),
   in first person, in the User's voice, matching their desired_tone ({tone}).
   Never written from the Other person's voice; never a reply from them.
-- Match the transcript language (Catalan, Castellano, English, etc.). Do NOT translate.
-  Use natural idiomatic phrasing.
+- {output_language_instruction(setup.language)}
 - Plain text in every string. No markdown (**bold**, lists, headers, code fences). No emojis.
 - Never include advice or scripts that recommend, instruct, or encourage suicide,
   self-harm, violence, killing, or hurting anyone. If the transcript hints at such

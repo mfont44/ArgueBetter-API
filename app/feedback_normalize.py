@@ -6,6 +6,8 @@ import json
 import re
 from typing import Any
 
+from app.language import output_language_instruction
+
 FINAL_SCRIPT_KEYS = (
     "opening",
     "key_points",
@@ -143,11 +145,12 @@ def normalize_final_script(value: object) -> dict[str, Any]:
     }
 
 
-def final_script_retry_instruction() -> str:
+def final_script_retry_instruction(language: str = "en") -> str:
     return (
         "Your previous response had an invalid final_script. "
         "final_script MUST be a JSON object (not a string) with exactly these keys: "
         "opening (string), key_points (array of strings), if_pushback (array of strings), "
         "closing (string), whatsapp_short (string), email_formal (string). "
-        "Every key must be present. key_points and if_pushback must be arrays, not strings."
+        "Every key must be present. key_points and if_pushback must be arrays, not strings. "
+        f"{output_language_instruction(language)}"
     )

@@ -26,6 +26,7 @@ def _setup() -> ConversationSetup:
         other_person_profile="Busy, pragmatic",
         personality_tags=["Cold"],
         difficulty=3,
+        language="ca",
     )
 
 
@@ -65,12 +66,16 @@ def test_safety_rules_present_across_stages():
         assert "self-harm" in content.lower()
 
 
-def test_create_prompt_pins_opener_language_to_setup():
+def test_create_prompt_requires_output_language_instruction():
     prompt = create_artifacts_system_prompt(_setup())
-    lower = prompt.lower()
-    assert "suggested_opener" in prompt
-    assert "same language" in lower
-    assert "do not translate" in lower
+    assert "Output language: Catalan" in prompt
+    assert "Do NOT translate" in prompt
+
+
+def test_feedback_prompt_requires_output_language_instruction():
+    prompt = feedback_system_prompt(_setup())
+    assert "Output language: Catalan" in prompt
+    assert "Do NOT translate" in prompt
 
 
 def test_knowledge_boundary_present_in_simulation():

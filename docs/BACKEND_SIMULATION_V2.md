@@ -15,6 +15,7 @@ Adds to `conversations`:
 | `difficulty` | SMALLINT 1–5 | Default 3 |
 | `character_sheet` | JSONB | Generated at create; immutable per attempt |
 | `conversation_summary` | TEXT | Reserved for v1.1 rolling summary |
+| `language` | TEXT | UI/output language for briefing and feedback: `ca`, `es`, or `en` (default `en`). Migration in frontend repo. |
 
 ## POST /conversations
 
@@ -30,11 +31,13 @@ Adds to `conversations`:
   "other_person_role": "Manager",
   "other_person_profile": "...",
   "personality_tags": ["Cold"],
-  "difficulty": 3
+  "difficulty": 3,
+  "language": "ca"
 }
 ```
 
 - `difficulty`: optional integer 1–5, default **3**. Out of range → **422**.
+- `language`: optional `"ca"` | `"es"` | `"en"`, default **`en`**. Drives briefing and feedback output language. Retry copies the value from the source conversation; `POST /finish` reads it from the stored row (no request body field).
 
 ### Response (additive)
 
